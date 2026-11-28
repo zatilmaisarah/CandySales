@@ -1,0 +1,33 @@
+import java.util.Scanner;
+
+public class CandySales {
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+        int taxCount = 0;
+
+        System.out.print("Enter club name (or NO to stop): ");
+        String club = input.nextLine();
+
+        while (!club.equalsIgnoreCase("NO")) {
+            System.out.print("Enter candy bars sold: ");
+            int bars = input.nextInt();
+            input.nextLine();
+
+            double profit = bars * 0.75;
+            double tax = 0;
+
+            if (profit > 2000) {
+                tax = profit * 0.02;
+                taxCount++;
+            }
+
+            System.out.println("Net profit: RM" + profit);
+            System.out.println("Tax: RM" + tax);
+
+            System.out.print("Enter club name (or NO to stop): ");
+            club = input.nextLine();
+        }
+
+        System.out.println("Clubs that need to pay tax: " + taxCount);
+    }
+}
